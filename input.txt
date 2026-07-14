@@ -1,0 +1,14 @@
+For POST 
+e.g. 
+{
+  "name": "Coffee Mug",
+  "price": 2222
+}
+
+
+For PUT 
+e.g. 
+{
+  "name": "Upgraded Coffee Mug",
+  "price": 9999
+}
