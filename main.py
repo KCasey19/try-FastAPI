@@ -65,7 +65,13 @@ def create_item(item: Item):
 """
 start of trying put func
 """
-# @app.put("/")
+@app.put("/")
+def update_item(item: Item):
+    for i in range(len(items)):
+        if items[i].name == item.name:
+            items[i] = item
+            return f"Item '{item.name}' updated successfully! The amount is {item.price}"
+    return f"Item '{item.name}' not found."
 # end of trying put func 
 
 
