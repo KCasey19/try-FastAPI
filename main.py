@@ -5,11 +5,13 @@ from customer import Customer
 
 app = FastAPI()
 
+# List of Customers' info 
 customers = [
     Customer(id=1, name="John Doe", email="john@example.com"),
     Customer(id=2, name="Jane Smith", email="jane@example.com"),
 ] 
 
+# Item model 
 class Item(BaseModel):
     name: str
     price: float
@@ -29,7 +31,7 @@ def root():
 
 @app.get("/plus")
 def add():
-    return {"result": 2 + 2}
+    return f"2 + 2 = {2 + 2}"
 
 @app.get("/customers")
 def get_customers():
@@ -42,7 +44,7 @@ def get_customer_info(id: int):
             return customer  
     return "Customer does not exist" 
 
-@app.get("/print_items")
+@app.get("/print_items") 
 def print_items():
     return {"items": items} 
 # end of trying get func 
@@ -51,9 +53,14 @@ def print_items():
 """
 start of trying POST func 
 """
-# @app.post("/add") 
-# def add_item(obj: dict = Body (...)):
-#     return {f"Post created, {obj['name']}"}  
+@app.post("/customer") 
+def add_customer(customer: Customer):
+    if len(customers) == 0:
+        customer.id = 1
+    else:
+        customer.id = customers[-1].id + 1
+    customers.append(customer)
+    return f"Customer '{customer.name}' added successfully! The email is {customer.email}"
 
 @app.post("/items") 
 def create_item(item: Item):

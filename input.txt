@@ -1,5 +1,11 @@
 For POST 
-e.g. 
+"/customer" 
+{
+  "name": "Ken", 
+  "email": "ken@gmail.com"
+}
+
+"/items" 
 {
   "name": "Coffee Mug",
   "price": 2222
@@ -7,7 +13,7 @@ e.g.
 
 
 For PUT 
-e.g. 
+"/" 
 {
   "name": "Upgraded Coffee Mug",
   "price": 9999

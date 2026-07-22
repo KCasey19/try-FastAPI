@@ -1,9 +1,7 @@
-class Customer:
-    id: int
-    name: str
-    email: str 
+from pydantic import BaseModel
+from typing import Optional
 
-    def __init__(self, id: int, name: str, email: str):
-        self.id = id
-        self.name = name
-        self.email = email
+class Customer(BaseModel):
+    id: Optional[int] = None   # Optional, defaults to None
+    name: str
+    email: str
